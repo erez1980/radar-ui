@@ -1,0 +1,366 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>לוח מעקב קריירה</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#2563eb;--ok:#16a34a;--wa:#d97706;--no:#dc2626;--sh:0 8px 28px rgba(15,23,42,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--tx:#e5e7eb;--mu:#94a3b8;--bd:#1f2937;--ac:#60a5fa;--sh:0 8px 28px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Heebo,Arial,sans-serif;background:var(--bg);color:var(--tx);overscroll-behavior-y:contain;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:920px;margin:0 auto;padding:12px 14px 40px;padding-top:max(12px,env(safe-area-inset-top))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 14px;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.sm{padding:5px 10px;font-size:.85rem;border-radius:9px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px;width:100%}
+textarea{resize:vertical}
+.hidden{display:none!important}
+a.ext{text-decoration:none;color:var(--ac);font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.b-high{background:#dcfce7;color:#166534}.b-mid{background:#fef3c7;color:#92400e}.b-chk{background:#e0e7ff;color:#3730a3}.b-low{background:#f1f5f9;color:#475569}
+@media (prefers-color-scheme:dark){.b-high{background:#14532d;color:#bbf7d0}.b-mid{background:#78350f;color:#fde68a}.b-chk{background:#312e81;color:#c7d2fe}.b-low{background:#1e293b;color:#cbd5e1}}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;background:var(--bg);padding:6px 0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border-radius:999px;padding:9px 14px;font-weight:600;font-size:.95rem;white-space:nowrap}
+.tab.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.cnt{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:4px;border-radius:999px;background:var(--bd);color:var(--tx);font-size:.78rem;line-height:20px;text-align:center}
+.tab.on .cnt{background:var(--bg);color:var(--tx)}
+.tab .cnt.hot{background:var(--ac);color:#fff}
+/* swipe deck */
+.prog{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:.9rem;margin:2px 4px 8px}
+.bar{height:5px;background:var(--bd);border-radius:9px;overflow:hidden;margin:0 4px 12px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.deck{position:relative;min-height:340px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:18px 18px 14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;position:relative;overflow:hidden}
+.card.top{cursor:grab}.card.top.drag{cursor:grabbing}
+.card.under{position:absolute;inset:0 0 auto 0;transform:scale(.95) translateY(12px);opacity:.6;pointer-events:none;z-index:0;height:100%}
+.card.top{z-index:2}.card.leaving{position:absolute;inset:0 0 auto 0;z-index:3;pointer-events:none;transition:transform .28s ease-out,opacity .28s ease-out}
+.card.back{transition:transform .25s ease}
+.wash{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:inherit}
+.wash.g{background:rgba(22,163,74,.22)}.wash.r{background:rgba(220,38,38,.22)}
+.stamp{position:absolute;top:16px;padding:4px 12px;border:4px solid;border-radius:10px;font-weight:900;font-size:1.25rem;letter-spacing:.5px;opacity:0;pointer-events:none;background:var(--card)}
+.stamp.g{left:14px;color:var(--ok);border-color:var(--ok);transform:rotate(-12deg)}
+.stamp.r{right:14px;color:var(--no);border-color:var(--no);transform:rotate(12deg)}
+.co{font-weight:700;color:var(--ac);font-size:1rem}
+.card h2{font-size:1.35rem;line-height:1.3;margin:4px 0 8px}
+.top-row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;color:var(--mu);font-size:.88rem;margin:10px 0}
+.facts span{display:block}
+.reason{overflow-wrap:anywhere;font-size:.96rem;line-height:1.55;margin:8px 0;white-space:pre-wrap}
+.reason.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:none;color:var(--ac);padding:0 0 4px;font-size:.88rem}
+.cardlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.linkbtn{display:inline-block;text-decoration:none;background:var(--ac);color:#fff;font-weight:700;border-radius:12px;padding:10px 16px}
+.cbox{margin-top:8px}.cbox textarea{min-height:56px}
+.actions{display:flex;gap:10px;margin:18px 0 10px}
+.act{flex:1;padding:0;height:62px;border-radius:18px;font-weight:800;font-size:1rem;border-width:2px;line-height:1.15}
+.act small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
+.act.no{color:var(--no);border-color:var(--no)}.act.mid{color:var(--wa);border-color:var(--wa)}.act.ok{color:var(--ok);border-color:var(--ok)}
+.act.no:active{background:var(--no);color:#fff}.act.mid:active{background:var(--wa);color:#fff}.act.ok:active{background:var(--ok);color:#fff}
+@media (hover:hover){.act.no:hover{background:var(--no);color:#fff}.act.mid:hover{background:var(--wa);color:#fff}.act.ok:hover{background:var(--ok);color:#fff}}
+.sub{display:flex;justify-content:center;gap:10px}
+.sub button{background:none;border:none;color:var(--mu);font-size:.9rem;text-decoration:underline;padding:6px 10px}
+.hint{text-align:center;color:var(--mu);font-size:.78rem;margin-top:6px}
+.empty{text-align:center;padding:56px 16px;background:var(--card);border:1px dashed var(--bd);border-radius:22px}
+.empty .big{font-size:3rem}.empty h2{margin:8px 0}.empty p{color:var(--mu)}
+/* lists */
+.tools{display:flex;gap:8px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pill{border-radius:999px;font-size:.88rem;padding:6px 12px}.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.item .hd{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer}
+.item .hd .t{flex:1;min-width:0}
+.item .hd .t b{display:block;color:var(--ac);font-size:.88rem}
+.item .hd .t span{display:block;font-size:1rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .hd .sub2{color:var(--mu);font-size:.8rem;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.item .bd{display:none;padding:0 13px 13px;border-top:1px solid var(--bd)}
+.item.open .bd{display:block}
+.item .meta{color:var(--mu);font-size:.85rem;margin:10px 0;display:flex;gap:12px;flex-wrap:wrap}
+.item .row{display:flex;gap:8px;margin-top:8px;align-items:stretch}.item .row textarea{min-height:48px}
+.st{width:auto;max-width:150px;padding:6px 8px;font-size:.9rem;border-radius:9px}
+.chev{color:var(--mu);transition:transform .2s}.item.open .chev{transform:rotate(90deg)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.empty-s{color:var(--mu);text-align:center;padding:30px 0}
+.toast{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%)}.toast.err{background:#b91c1c}
+.login{max-width:420px;margin:12vh auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px;text-align:center}
+@media (max-width:480px){.x{display:none}.tab{padding:9px 7px;font-size:.84rem}.tabs{gap:4px}.cnt{min-width:18px;padding:0 4px;margin-inline-start:2px;line-height:18px;font-size:.72rem}.card{padding:15px 15px 12px;border-radius:20px}.card h2{font-size:1.2rem}.act{height:58px;font-size:.95rem}.deck{min-height:300px}}
+</style>
+</head>
+<body>
+<div id="login" class="login hidden">
+  <h2>לוח מעקב קריירה — כניסה פרטית</h2>
+  <p style="color:var(--mu)">גישה מורשית בלבד</p>
+  <input id="email" type="email" value="erez1980@gmail.com" dir="ltr">
+  <p></p><button class="pri" id="googleLogin" style="width:100%">כניסה עם Google</button>
+  <p style="color:var(--mu);font-size:.85rem;margin:10px 0">או</p>
+  <button id="sendLink" style="width:100%">שלח לינק כניסה למייל</button>
+  <p style="color:var(--mu);font-size:.8rem">חשוב: לפתוח את הלינק מהמייל באותו דפדפן ובאותו מכשיר.</p>
+  <p id="loginMsg" style="color:var(--mu)"></p>
+  <div id="otpBox" class="hidden"><p style="color:var(--mu);font-size:.9rem">אם במייל מופיע קוד בן 6 ספרות, אפשר להזין אותו כאן:</p>
+  <input id="otp" inputmode="numeric" maxlength="10" dir="ltr" placeholder="קוד מהמייל"><p></p><button id="verifyOtp">כניסה עם קוד</button></div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header><h1>מעקב משרות בכירות</h1><div><button class="sm" id="refresh">רענון ⟳</button> <button class="sm" id="logout">התנתקות</button></div></header>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="swipe">לדירוג מהיר <span class="cnt" id="c-swipe">0</span></button>
+    <button class="tab" data-tab="active"><span class="x">משרות </span>פעילות <span class="cnt" id="c-active">0</span></button>
+    <button class="tab" data-tab="archive">ארכיון <span class="cnt" id="c-archive">0</span></button>
+    <button class="tab" data-tab="prefs">העדפות<span class="x"> חיפוש</span></button>
+  </nav>
+
+  <section id="p-swipe" class="hidden">
+    <div class="prog"><span id="progTxt"></span><span id="undoHint"></span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div id="deck" class="deck"></div>
+    <div id="swipeCtl">
+      <div class="actions">
+        <button class="act ok" id="bOk">✓ מתאים מאוד<small>→ ימינה</small></button>
+        <button class="act mid" id="bMid">~ חצי מתאים<small>↓ / רווח</small></button>
+        <button class="act no" id="bNo">✕ לא רלוונטי<small>← שמאלה</small></button>
+      </div>
+      <div class="sub"><button id="bSkip">דלג ⤼</button><button id="bUndo" disabled>↶ בטל פעולה אחרונה</button></div>
+      <div class="hint">גרירה ימינה = מתאים מאוד · שמאלה = לא רלוונטי · Z = ביטול</div>
+    </div>
+  </section>
+
+  <section id="p-active" class="hidden">
+    <div class="tools"><input id="qA" type="search" placeholder="חיפוש חברה, תפקיד, הערה..."></div>
+    <div class="pills" id="pillsA"></div>
+    <div id="listA"></div>
+  </section>
+
+  <section id="p-archive" class="hidden">
+    <div class="tools"><input id="qR" type="search" placeholder="חיפוש בארכיון..."></div>
+    <div id="listR"></div>
+  </section>
+
+  <section id="p-prefs" class="hidden">
+    <div class="item open" style="padding:14px">
+      <b>הנחיות כלליות לדיוק החיפוש</b>
+      <p style="color:var(--mu);font-size:.9rem">ההנחיות נקראות בכל סריקה יומית (למשל: תעשיות לתעדף או להימנע מהן, חברות להחרגה).</p>
+      <textarea id="prefs" rows="8"></textarea><p></p><button class="pri" id="savePrefs">שמירת הנחיות</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+const ALLOWED='erez1980@gmail.com';
+const sb=createClient('https://nsufrchdgyomgbqmvdlr.supabase.co','sb_publishable_IvULS5z_VVUo6EqRsLDnkA_ORHd-Vn8',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
+const PENDING='ממתין לחוות דעת',NO='לא רלוונטי',OK='מתאים מאוד',MID='חצי מתאים';
+const ACTIVE=[OK,MID,'בתהליך','הוגש'];
+const $=id=>document.getElementById(id);
+let jobs=[],deckOrder=[],history=[],tab=null,filterA='הכל',tabInit=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;function toast(m,err){const t=$('toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),err?3200:1500)}
+const fitCls=f=>f==='גבוהה'?'b-high':f==='בינונית'?'b-mid':f==='נמוכה'?'b-low':'b-chk';
+const rate=j=>j.user_rating||PENDING;
+const isPending=j=>rate(j)===PENDING;
+const FITORD={'גבוהה':0,'בינונית':1,'לבדיקה':2,'נמוכה':3};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const byId=id=>jobs.find(x=>x.id===id);
+const dotColor=r=>r===OK?'var(--ok)':r===MID?'var(--wa)':r==='הוגש'?'#7c3aed':r==='בתהליך'?'var(--ac)':'var(--mu)';
+
+/* ---------- persistence (serialized per job) ---------- */
+const chain={};
+function save(id,patch){const p=(chain[id]||Promise.resolve()).then(async()=>{const {error}=await sb.from('executive_jobs').update({...patch,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error});
+  chain[id]=p.catch(()=>{});return p}
+
+/* ---------- counts / tabs ---------- */
+function counts(){const p=jobs.filter(isPending).length,a=jobs.filter(j=>ACTIVE.includes(rate(j))).length,r=jobs.filter(j=>rate(j)===NO).length;
+  $('c-swipe').textContent=p;$('c-swipe').classList.toggle('hot',p>0);$('c-active').textContent=a;$('c-archive').textContent=r;return {p,a,r}}
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  ['swipe','active','archive','prefs'].forEach(k=>$('p-'+k).classList.toggle('hidden',k!==t));renderAll();window.scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.tab)});
+function renderAll(){const c=counts();if(tab==='swipe')renderDeck();else if(tab==='active')renderActive();else if(tab==='archive')renderArchive()}
+
+/* ---------- deck ---------- */
+function syncOrder(){const pend=jobs.filter(isPending);const ids=new Set(pend.map(j=>j.id));
+  deckOrder=deckOrder.filter(id=>ids.has(id));const have=new Set(deckOrder);
+  pend.filter(j=>!have.has(j.id)).sort((a,b)=>(FITORD[a.ai_fit_level]??2)-(FITORD[b.ai_fit_level]??2)||String(a.created_at).localeCompare(String(b.created_at))).forEach(j=>deckOrder.push(j.id))}
+let total0=0;
+function cardHTML(j,top){const url=safeUrl(j.url),long=(j.ai_fit_reason||'').length>260;
+  return `<div class="wash g"></div><div class="wash r"></div><div class="stamp g">מתאים מאוד</div><div class="stamp r">לא רלוונטי</div>
+  <div class="top-row"><div style="min-width:0"><div class="co">${esc(j.company)}</div></div><span class="badge ${fitCls(j.ai_fit_level)}">התאמה: ${esc(j.ai_fit_level||'—')}</span></div>
+  <h2>${esc(j.title)}</h2>
+  <div class="facts"><span>📍 ${esc(j.location_model||'—')}</span><span>🏢 ${esc(j.company_size||'—')}</span><span>📅 ${esc(j.posted_date||'—')}</span><span>🔎 ${esc(j.source||'—')}</span></div>
+  <div class="reason ${long?'clamp':''}">${esc(j.ai_fit_reason||'')}</div>${long&&top?'<button class="more">קרא עוד</button>':''}
+  <div class="cardlinks">${url?`<a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">למודעה המלאה ↗</a>`:''}${top?'<button class="sm cbtn">💬 הערה</button>':''}</div>
+  ${top?`<div class="cbox ${j.user_comment?'':'hidden'}"><textarea class="cmt" rows="2" placeholder="הערה קצרה...">${esc(j.user_comment||'')}</textarea></div>`:''}`}
+function renderDeck(){
+  syncOrder();const deck=$('deck');const n=deckOrder.length;
+  deck.querySelectorAll(':scope>:not(.leaving)').forEach(x=>x.remove());
+  if(!tabInit||n>total0)total0=n;
+  const done=Math.max(0,total0-n);
+  $('progTxt').textContent=n?`${Math.min(done+1,total0)} מתוך ${total0}`:'';$('progBar').style.width=(total0?done/total0*100:0)+'%';
+  $('bUndo').disabled=!history.length;
+  if(!n){$('swipeCtl').classList.add('hidden');
+    deck.insertAdjacentHTML('beforeend',`<div class="empty"><div class="big">🎉</div><h2>סיימת לדרג את כל המשרות הפתוחות!</h2><p>משרות חדשות יופיעו כאן אחרי הסריקה הבאה.</p><button class="pri" id="goActive">למשרות פעילות</button>${history.length?' <button id="undoEmpty">↶ בטל פעולה אחרונה</button>':''}</div>`);
+    const g=$('goActive');if(g)g.onclick=()=>setTab('active');const u=$('undoEmpty');if(u)u.onclick=undo;return}
+  $('swipeCtl').classList.remove('hidden');
+  const j=byId(deckOrder[0]),nx=deckOrder[1]?byId(deckOrder[1]):null;
+  deck.insertAdjacentHTML('beforeend',(nx?`<div class="card under">${cardHTML(nx,false)}</div>`:'')+`<div class="card top" data-id="${esc(j.id)}">${cardHTML(j,true)}</div>`);
+  attachDrag(deck.querySelector('.card.top'));
+  if(nx){const u=deck.querySelector('.under');u.style.height='auto';u.style.minHeight=deck.querySelector('.top').offsetHeight+'px'}
+}
+function topCard(){return $('deck').querySelector('.card.top')}
+function attachDrag(el){
+  let sx=0,sy=0,dx=0,drag=false,pid=null,t0=0;
+  const wg=el.querySelector('.wash.g'),wr=el.querySelector('.wash.r'),sg=el.querySelector('.stamp.g'),sr=el.querySelector('.stamp.r');
+  el.addEventListener('click',e=>{const m=e.target.closest('.more');if(m){const r=el.querySelector('.reason');r.classList.remove('clamp');m.remove()}
+    if(e.target.closest('.cbtn')){const b=el.querySelector('.cbox');b.classList.toggle('hidden');if(!b.classList.contains('hidden'))b.querySelector('textarea').focus()}});
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,textarea,input')||(e.pointerType==='mouse'&&e.button!==0))return;sx=e.clientX;sy=e.clientY;dx=0;drag=false;pid=e.pointerId;t0=Date.now();el.classList.remove('back')});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
+    if(!drag){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.2){drag=true;el.classList.add('drag');try{el.setPointerCapture(pid)}catch(_){}}else return}
+    dx=mx;const k=Math.min(1,Math.abs(dx)/120);el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    wg.style.opacity=dx>0?k:0;sg.style.opacity=dx>0?k:0;wr.style.opacity=dx<0?k:0;sr.style.opacity=dx<0?k:0;e.preventDefault()});
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;if(!drag)return;el.classList.remove('drag');drag=false;
+    const v=Math.abs(dx)/Math.max(1,Date.now()-t0);
+    if(Math.abs(dx)>110||(Math.abs(dx)>60&&v>.5)){commit(dx>0?OK:NO)}
+    else{el.classList.add('back');el.style.transform='';wg.style.opacity=wr.style.opacity=sg.style.opacity=sr.style.opacity=0}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function fly(el,dir){ // dir: 1 right, -1 left, 0 down
+  const c=el.cloneNode(true);c.classList.remove('top','drag','back');c.classList.add('leaving');c.style.width=el.offsetWidth+'px';
+  const cur=el.style.transform;c.style.transform=cur;$('deck').appendChild(c);void c.offsetWidth;
+  const tx=dir*window.innerWidth*1.1;
+  if(dir===0){c.style.transform='translateY(60px) scale(.9)'}else c.style.transform=`translateX(${tx}px) rotate(${dir*22}deg)`;
+  c.style.opacity='0';
+  const stamp=dir>0?'.stamp.g':dir<0?'.stamp.r':null;const w=dir>0?'.wash.g':dir<0?'.wash.r':null;
+  if(stamp){c.querySelector(stamp).style.opacity=1;c.querySelector(w).style.opacity=1}
+  setTimeout(()=>c.remove(),320);
+}
+let lastFire=0;
+function commit(r){
+  const el=topCard();if(!el)return;const now=Date.now();if(now-lastFire<180)return;lastFire=now;
+  const id=el.dataset.id,j=byId(id);if(!j)return;
+  const ta=el.querySelector('textarea.cmt');const cm=ta?ta.value.trim():(j.user_comment||'');
+  const prev={id,rating:j.user_rating,comment:j.user_comment};
+  fly(el,r===OK?1:r===NO?-1:0);
+  j.user_rating=r;if(ta&&cm!==(prev.comment||''))j.user_comment=cm;
+  history.push(prev);if(history.length>30)history.shift();
+  deckOrder=deckOrder.filter(x=>x!==id);
+  const patch={user_rating:r};if(ta&&cm!==(prev.comment||''))patch.user_comment=cm;
+  renderDeck();counts();
+  save(id,patch).then(()=>toast(r===NO?'הועבר לארכיון':r===OK?'✓ מתאים מאוד':'✓ חצי מתאים')).catch(()=>{
+    j.user_rating=prev.rating;j.user_comment=prev.comment;history=history.filter(h=>h!==prev);deckOrder=deckOrder.filter(x=>x!==id);deckOrder.unshift(id);
+    toast('השמירה נכשלה — הכרטיס חזר לתור',true);renderAll()});
+}
+function undo(){
+  const h=history.pop();if(!h)return;const j=byId(h.id);if(!j)return;
+  const cur={user_rating:j.user_rating,user_comment:j.user_comment};
+  j.user_rating=h.rating||PENDING;j.user_comment=h.comment;
+  deckOrder=deckOrder.filter(x=>x!==h.id);deckOrder.unshift(h.id);
+  if(tab!=='swipe')setTab('swipe');else renderAll();
+  save(h.id,{user_rating:h.rating||PENDING,user_comment:h.comment??null}).then(()=>toast('↶ בוטל')).catch(()=>{
+    j.user_rating=cur.user_rating;j.user_comment=cur.user_comment;deckOrder=deckOrder.filter(x=>x!==h.id);history.push(h);toast('הביטול נכשל',true);renderAll()});
+}
+function skip(){const el=topCard();if(!el||deckOrder.length<2){if(el)toast('זו המשרה האחרונה בתור');return}
+  const id=el.dataset.id;fly(el,0);deckOrder=deckOrder.filter(x=>x!==id);deckOrder.push(id);renderDeck()}
+$('bOk').onclick=()=>commit(OK);$('bMid').onclick=()=>commit(MID);$('bNo').onclick=()=>commit(NO);$('bSkip').onclick=skip;$('bUndo').onclick=undo;
+document.addEventListener('keydown',e=>{if(tab!=='swipe'||$('app').classList.contains('hidden'))return;
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();
+  if(k==='ArrowRight'){e.preventDefault();commit(OK)}else if(k==='ArrowLeft'){e.preventDefault();commit(NO)}
+  else if(k==='ArrowDown'||k===' '){e.preventDefault();commit(MID)}else if(k==='z'||k==='Z'||k==='ז'){undo()}});
+
+/* ---------- list rows (active / archive) ---------- */
+function statusSelect(j,archive){const cur=rate(j);
+  const opts=archive?[[NO,'לא רלוונטי'],[PENDING,'החזר לדירוג'],[OK,OK],[MID,MID],['בתהליך','בתהליך'],['הוגש','הוגש']]
+    :[[OK,OK],[MID,MID],['בתהליך','בתהליך'],['הוגש','הוגש'],[PENDING,'החזר לדירוג'],[NO,'לא רלוונטי ← ארכיון']];
+  return `<select class="st" data-id="${esc(j.id)}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`).join('')}</select>`}
+function rowHTML(j,archive){const url=safeUrl(j.url),cur=rate(j);
+  const sub=archive?(j.user_comment||j.ai_fit_reason||''):(j.user_comment||'');
+  return `<div class="item" data-id="${esc(j.id)}"><div class="hd"><span class="dot" style="background:${dotColor(cur)}"></span>
+    <div class="t"><b>${esc(j.company)}</b><span>${esc(j.title)}</span>${sub?`<span class="sub2">${esc(sub)}</span>`:''}</div>
+    <span class="badge ${fitCls(j.ai_fit_level)}">${esc(j.ai_fit_level||'—')}</span><span class="chev">›</span></div>
+    <div class="bd"><div class="meta"><span>📍 ${esc(j.location_model||'—')}</span><span>🏢 ${esc(j.company_size||'—')}</span><span>🔎 ${esc(j.source||'—')}</span><span>📅 ${esc(j.posted_date||'—')}</span></div>
+    <div class="reason" style="font-size:.92rem">${esc(j.ai_fit_reason||'')}</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0">${url?`<a class="ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer">למודעה המלאה ↗</a>`:''}<span style="flex:1"></span>
+      ${archive?`<button class="sm pri back2">החזר לדירוג</button>`:''}${statusSelect(j,archive)}</div>
+    <div class="row"><textarea placeholder="הערה...">${esc(j.user_comment||'')}</textarea><button class="pri sm savec">שמור</button></div></div></div>`}
+function renderActive(){
+  const q=$('qA').value.trim().toLowerCase();
+  const act=jobs.filter(j=>ACTIVE.includes(rate(j)));
+  $('pillsA').innerHTML=['הכל',...ACTIVE].map(f=>{const n=f==='הכל'?act.length:act.filter(j=>rate(j)===f).length;return `<button class="pill ${f===filterA?'on':''}" data-f="${esc(f)}">${esc(f)} ${n}</button>`}).join('');
+  const open=new Set([...document.querySelectorAll('#listA .item.open')].map(x=>x.dataset.id));
+  const L=act.filter(j=>(filterA==='הכל'||rate(j)===filterA)&&(!q||[j.company,j.title,j.user_comment,j.ai_fit_reason].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>ACTIVE.indexOf(rate(a))-ACTIVE.indexOf(rate(b))||(FITORD[a.ai_fit_level]??2)-(FITORD[b.ai_fit_level]??2));
+  $('listA').innerHTML=L.length?L.map(j=>rowHTML(j,false)).join(''):'<div class="empty-s">אין משרות פעילות בסינון הזה.</div>';
+  open.forEach(id=>{const e=$('listA').querySelector(`.item[data-id="${CSS.escape(id)}"]`);if(e)e.classList.add('open')});
+}
+function renderArchive(){
+  const q=$('qR').value.trim().toLowerCase();
+  const open=new Set([...document.querySelectorAll('#listR .item.open')].map(x=>x.dataset.id));
+  const L=jobs.filter(j=>rate(j)===NO&&(!q||[j.company,j.title,j.user_comment,j.ai_fit_reason].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+  $('listR').innerHTML=L.length?L.map(j=>rowHTML(j,true)).join(''):'<div class="empty-s">הארכיון ריק.</div>';
+  open.forEach(id=>{const e=$('listR').querySelector(`.item[data-id="${CSS.escape(id)}"]`);if(e)e.classList.add('open')});
+}
+async function changeRating(id,r){const j=byId(id);if(!j)return;const prev=j.user_rating;j.user_rating=r;
+  if(r===PENDING){deckOrder=deckOrder.filter(x=>x!==id);deckOrder.unshift(id)}
+  renderAll();toast(r===NO?'הועבר לארכיון':r===PENDING?'הוחזר לדירוג':'✓ נשמר');
+  try{await save(id,{user_rating:r})}catch(_){j.user_rating=prev;toast('השמירה נכשלה',true);renderAll()}}
+function listHandlers(root){
+  root.addEventListener('click',async e=>{const it=e.target.closest('.item');if(!it)return;const id=it.dataset.id;const j=byId(id);
+    if(e.target.closest('.back2')){return changeRating(id,PENDING)}
+    if(e.target.closest('.savec')){const c=it.querySelector('textarea').value;const prev=j.user_comment;j.user_comment=c;
+      try{await save(id,{user_comment:c});toast('✓ ההערה נשמרה')}catch(_){j.user_comment=prev;toast('השמירה נכשלה',true)}return}
+    if(e.target.closest('.hd'))it.classList.toggle('open')});
+  root.addEventListener('change',e=>{if(e.target.matches('select.st'))changeRating(e.target.dataset.id,e.target.value)});
+}
+listHandlers($('listA'));listHandlers($('listR'));
+$('pillsA').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){filterA=b.dataset.f;renderActive()}});
+$('qA').addEventListener('input',renderActive);$('qR').addEventListener('input',renderArchive);
+
+/* ---------- load / prefs ---------- */
+async function load(){
+  const [{data,error},{data:p}]=await Promise.all([sb.from('executive_jobs').select('*').order('created_at'),sb.from('search_preferences').select('*').eq('id',1).maybeSingle()]);
+  if(error){toast('שגיאה בטעינה',true);return}
+  jobs=data||[];$('prefs').value=p?.refinement_notes||'';
+  const c=counts();
+  if(!tabInit){tabInit=true;history=[];deckOrder=[];syncOrder();total0=deckOrder.length;setTab(c.p>0?'swipe':'active')}
+  else renderAll();
+}
+$('refresh').onclick=()=>load().then(()=>toast('עודכן'));
+$('logout').onclick=async()=>{await sb.auth.signOut();show(null)};
+$('savePrefs').onclick=async()=>{const {error}=await sb.from('search_preferences').upsert({id:1,refinement_notes:$('prefs').value,updated_at:new Date().toISOString()});toast(error?'שמירה נכשלה':'✓ ההנחיות נשמרו',!!error)};
+const REDIRECT=window.location.origin+window.location.pathname.replace(/index\.html$/,'');
+function authErr(error){const st=error?.status,code=error?.code||'',m=error?.message||'';
+  if(st===429||code==='over_email_send_rate_limit'){const sec=(m.match(/(\d+)\s*seconds?/)||[])[1];return 'נשלח כבר לינק לאחרונה. אפשר לבקש לינק חדש בעוד '+(sec||'60')+' שניות — או להשתמש בלינק שכבר נשלח למייל.'}
+  if(code==='otp_disabled'||/Signups not allowed/i.test(m))return 'הכתובת לא רשומה במערכת ההתחברות. נסה "כניסה עם Google".';
+  if(/redirect/i.test(m))return 'כתובת החזרה לא מאושרת בהגדרות Supabase (Redirect URLs).';
+  return 'שגיאת התחברות: '+(m||'לא ידועה')+(code?' ('+code+')':'');}
+let cooldownT;
+function cooldown(sec){const b=$('sendLink');clearInterval(cooldownT);let n=sec;b.disabled=true;
+  cooldownT=setInterval(()=>{n--;b.textContent=n>0?'אפשר לשלוח שוב בעוד '+n+' שניות':'שלח לינק כניסה למייל';if(n<=0){clearInterval(cooldownT);b.disabled=false}},1000)}
+$('googleLogin').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIRECT,queryParams:{login_hint:ALLOWED,prompt:'select_account'}}});
+  if(error)$('loginMsg').textContent=authErr(error)};
+$('sendLink').onclick=async()=>{const em=$('email').value.trim().toLowerCase();if(em!==ALLOWED){$('loginMsg').textContent='כתובת זו אינה מורשית.';return}
+  $('sendLink').disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email:ALLOWED,options:{emailRedirectTo:REDIRECT,shouldCreateUser:false}});
+  if(error){console.error('auth error',error);$('loginMsg').textContent=authErr(error);const sec=+((error.message||'').match(/(\d+)\s*seconds?/)||[])[1]||0;if(sec)cooldown(sec);else $('sendLink').disabled=false;return}
+  $('loginMsg').textContent='נשלח לינק כניסה ל-'+ALLOWED+'. פתח אותו בדפדפן הזה.';$('otpBox').classList.remove('hidden');cooldown(60)};
+$('verifyOtp').onclick=async()=>{const {data,error}=await sb.auth.verifyOtp({email:ALLOWED,token:$('otp').value.trim(),type:'email'});if(error){$('loginMsg').textContent='הקוד שגוי או פג תוקף.';return}show(data.session)};
+function show(session){const ok=session&&session.user?.email?.toLowerCase()===ALLOWED;
+  if(session&&!ok){sb.auth.signOut();setTimeout(()=>{$('loginMsg').textContent='החשבון '+(session.user?.email||'')+' אינו מורשה ללוח הזה.'},0)}
+  $('login').classList.toggle('hidden',!!ok);$('app').classList.toggle('hidden',!ok);if(ok)load();}
+const urlP=new URLSearchParams(location.hash.slice(1)+'&'+location.search.slice(1));
+const urlErr=urlP.get('error_description');
+const {data:{session}}=await sb.auth.getSession();
+if(urlErr&&!session){setTimeout(()=>{$('loginMsg').textContent=/expired|invalid/i.test(urlErr)?'הלינק פג תוקף או כבר נוצל. בקש לינק חדש או היכנס עם Google.':'שגיאת התחברות: '+urlErr},0)}
+if(/code=|access_token|error/.test(location.search+location.hash))history.replaceState(null,'',location.pathname);
+show(session);sb.auth.onAuthStateChange((_e,s)=>{if(_e==='SIGNED_IN'||_e==='SIGNED_OUT')show(s)});
+
+</script>
+</body></html>
